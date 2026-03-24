@@ -1,13 +1,12 @@
 resource "azurerm_resource_group" "rg-2" {
   name     = "dev-task"
-  location = "East US"
+  location = "West Europe"
 
   tags = {
     environment = "dev"
     purpose     = "terraform-backend"
   }
 }
-
 resource "azurerm_virtual_network" "main" {
   name                = "vnet-devops"
   location            = azurerm_resource_group.rg-2.location
@@ -125,7 +124,7 @@ resource "azurerm_linux_virtual_machine" "main" {
   name                = "vm-devops"
   location            = azurerm_resource_group.rg-2.location
   resource_group_name = azurerm_resource_group.rg-2.name
-  size                = "Standard_B1s"
+  size                = "Standard_D2ads_v7"
 
   admin_username                  = var.admin_username
   admin_password                  = var.admin_password
@@ -142,8 +141,8 @@ resource "azurerm_linux_virtual_machine" "main" {
 
   source_image_reference {
     publisher = "Canonical"
-    offer     = "UbuntuServer"
-    sku       = "20_04-lts"
+    offer     = "ubuntu-24_04-lts"
+    sku       = "server"
     version   = "latest"
   }
 
